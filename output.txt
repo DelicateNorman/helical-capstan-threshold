@@ -1,0 +1,13 @@
+Verified lower bound 72/1000000 below linear onset
+10 negative controls rejected
+Spatial-curve gain 0.000072325794
+Five Hamiltonian integrations passed
+Fourth order identity passed
+t  p  (A/A_linear)^2 - 1 at the candidate slope
+0.01 0.438547145 0.000000165
+0.03 0.439343772 0.000013214
+0.10 0.448062384 0.001487377
+0.20 0.473606628 0.018898557
+0.35 0.531542792 0.124793135
+0.50 0.607922787 0.421206323
+0.60 0.669320656 0.856606370

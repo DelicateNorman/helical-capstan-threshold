@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={When can a rope outperform a helix?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}CONTACT MECHANICS \quad / \quad STATIC FRICTION}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\lin}{A_{\rm lin}}
+\newcommand{\crit}{b_*}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+{\huge\bfseries\color{ink}When can a rope outperform a helix?\par}
+\medskip
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{Choosing the path on a rough cylinder}
+Consider a flexible weightless string under tension in static contact with the outside of a rigid circular cylinder of radius $R$. Prescribe a positive wrap angle $\Theta<2\pi$, axial rise $bR\Theta$ with $b>0$, and isotropic Coulomb coefficient $\mu>0$. The contact path is a graph over increasing azimuth. The end tangents and the length of string allotted to the contact region can be chosen freely. The end tensions act along the tangents.
+
+Use $x\in[0,1]$ for the fraction of the wrap and $z(x)$ for the slope on the unrolled cylinder. Thus the axial height is $R\Theta\int_0^x z(s)\dd s$. Put
+\[
+ A=\mu\Theta,\qquad q=\arsinh z,\qquad
+ G_A[q]=\int_0^1\sech q\sqrt{1-q'^2/A^2}\dd x .
+\]
+Admit every real Lipschitz $q$ with $|q'|\le A$ almost everywhere and $\int_0^1\sinh q\dd x=b$. The largest supportable end tension ratio on that path is $\exp(A G_A[q])$. A helix has constant $z=b$ and gives $G_A=(1+b^2)^{-1/2}$.
+
+\subt{Open problem}
+Set
+\[
+ \crit=\sqrt{\frac{\sqrt{17}-1}4}=0.88361553\ldots,\qquad
+ \lin(b)=\pi\sqrt{\frac{1+b^2}{2b^2-1}}\quad (b>1/\sqrt 2).
+\]
+Is the helix globally optimal all the way to its linear threshold for every $b\ge\crit$? Equivalently, prove or disprove
+\[
+ \boxed{\quad G_{\lin(b)}[q]\le(1+b^2)^{-1/2}
+       \quad\text{for every } b\ge\crit\ \text{and every admissible }q.\quad}
+\]
+
+\subt{Partial results for review}
+We prove that global optimality ends strictly before the linear threshold for every $0<b<\crit$, with the linear threshold taken as infinite for $b\le1/\sqrt2$. For all sufficiently large $b$ the two thresholds coincide. We also give a two-parameter test for the remaining question.
+
+\page{1 \quad Static balance and existence}
+Write $\theta=\Theta x$ and $\beta=\arctan z$. The length element is $\dd s=R\sec\beta\,\dd\theta$. In the Darboux frame of tangent, surface normal and lateral direction in the surface, the magnitudes of the normal and geodesic curvatures are
+\[
+ k_n=\cos^2\beta/R,\qquad |k_g|=|\dd\beta/\dd s|.
+\]
+The first identity follows by differentiating the azimuthal unit vector. The second follows by unrolling the cylinder. With tension $T>0$, the normal reaction per unit length has magnitude $T k_n$. The required friction components have magnitudes $|\dd T/\dd s|$ and $T|k_g|$, hence the static condition
+\[
+ (\dd\log T/\dd s)^2+k_g^2\le\mu^2 k_n^2.
+\]
+Since $\cos\beta=\sech q$ and $\dd\beta/\dd q=\sech q$, the condition in $x$ becomes
+\[
+ |q'|\le A,\qquad |(\log T)'|\le A\sech q\sqrt{1-q'^2/A^2}.
+\]
+Taking the positive bound pointwise and integrating gives the claimed maximum. This is the isotropic specialization of the generalized Euler--Eytelwein balance [1,2]. Only static feasibility is being optimized. There is no assumption about how the string slides into place.
+
+\subt{Compactness}
+For fixed $b$ write $g(b)=(1+b^2)^{-1/2}$ and $M(A,b)=\max G_A$. For any sequence $A_j\to A>0$ with admissible $q_j$, the functions meet $q_b=\arsinh b$ somewhere. Thus they are uniformly bounded and equicontinuous. Along a subsequence $q_j\to q$ uniformly and $u_j=q_j'/A_j$ converge weakly in $L^2$ to $u=q'/A$ with $|u|\le1$. The limit is admissible. Since $J(u)=\sqrt{1-u^2}$ is continuous and concave on $[-1,1]$,
+\[
+ \limsup G_{A_j}[q_j]\le G_A[q].
+\]
+Indeed the coefficient converges uniformly and the superlevel sets of the fixed weighted integral on $|u|\le1$ are convex and norm closed, hence weakly closed. This proves attainment and upper semicontinuity. For the reverse bound take an optimizer $q$ and use $q_j=(A_j/A)q+c_j$ where the shift is determined by the mean constraint. Existence, uniqueness and $c_j\to0$ follow by strict monotonicity in the shift. The normalized derivative is unchanged. Thus $M$ is continuous.
+
+\page{2 \quad Universal and linear thresholds}
+For every positive Lipschitz $h$ on $[0,1]$ one has
+\[
+ \int_0^1\frac{\dd x}h
+ \le \frac1{\int_0^1 h\dd x}+
+         \frac1{\pi^2}\int_0^1\frac{h'^2}{h^3}\dd x . \tag{1}
+\]
+Put $H(x)=\int_0^x h$, $m=H(1)$ and $U=h^{-1/2}\exp(i\pi H/(2m))$. Its real and imaginary parts vanish at the right and left endpoint respectively. The mixed-boundary Poincar\'e inequality gives $\int |U'|^2\ge(\pi^2/4)\int|U|^2$. Differentiation gives (1).
+
+Apply this to $h=\cosh q$. Then $h'^2/h^3\le q'^2/h$ and $\int h\ge\sqrt{1+b^2}$ by convexity in $z$. Hence $G_A\le g(b)$ whenever $A\le\pi/\sqrt2$, using $\sqrt{1-y}\le1-y/2$. Strict convexity forces a constant slope at equality.
+
+\subt{Local variations of the slope}
+For $S=\sqrt{1+b^2}$ define $c=b/S$, $r=3c^2-1$, $w=(z-b)/S$ and $f=\sqrt{1+2cw+w^2}$. Thus $\int w=0$, $\cosh q=S f$ and
+\[
+ S G_A=\int_0^1\frac1f\sqrt{1-\frac{w'^2}{A^2 f^2}}\dd x .
+\]
+For small $\|w\|_\infty$ this gives
+\[
+ S G_A-1\le
+ \frac12\int_0^1(r w^2-A^{-2}w'^2)\dd x+
+ C\|w\|_\infty\int_0^1(w^2+w'^2)\dd x . \tag{2}
+\]
+The same square-root bound gives this inequality even for saturated slopes. It is uniform in $A$ on compact positive intervals. Set $\lin=\pi/\sqrt r$ for $r>0$ and $\lin=\infty$ otherwise. By Poincar\'e on mean-zero functions the helix is a strict local maximizer in uniform slope distance for $A<\lin$. For $A>\lin$ the trial $w=\epsilon\cos\pi x$ improves it at small amplitude by Taylor expansion.
+
+Define $A_c(b)=\inf\{A>0:M(A,b)>g(b)\}$. The set is upward closed because $G_A$ strictly increases with $A$ on each nonconstant path. It is nonempty. Take a smooth nonnegative slope of mean $b$ supported on an interval shorter than $1-g(b)$. For large $A$ it is admissible and the region of zero slope suffices for strict improvement.
+
+\page{3 \quad A finite-amplitude transition}
+Continuity gives $M(A_c,b)=g(b)$. If $A_c<\lin$, at least one nonconstant maximizer ties there. Indeed take maximizers at $A_j\downarrow A_c$ with $A_j>A_c$. Equation (2) keeps them uniformly away from the helix. Compactness on page 2 gives the claim. In particular
+\[
+ \pi/\sqrt2<A_c(b)\le\lin(b)
+\]
+for every finite $b>0$, by uniqueness at $\pi/\sqrt2$ and $\lin>\pi/\sqrt2$. The universal constant is sharp as $b\to\infty$.
+
+\subt{Fourth order at linear onset}
+Take $r>0$, $A=\lin$, $y=\pi x$ and
+\[
+ w=\epsilon\cos y+h\epsilon^2\cos(2y)
+\]
+for a fixed real $h$. These slopes have the correct mean and are admissible for small $\epsilon$. Reflection makes the value even in $\epsilon$. Direct expansion gives
+\[
+ S G_A-1=\epsilon^4\left[
+ \frac{3c^2(c^4-5c^2+2)}{16r}
+   -\frac{3r}4\left(h-\frac{c^3}r\right)^2\right]+O(\epsilon^6).
+ \tag{3}
+\]
+To check the calculation, average the following expression through fourth order in $\epsilon$, with $w_y=\dd w/\dd y$:
+\[
+ f^{-1}-\tfrac r2 w_y^2 f^{-3}-\tfrac{r^2}8 w_y^4 f^{-5}.
+\]
+Expand each $f^{-k}$ as $(1+2cw+w^2)^{-k/2}$. Odd powers of $\cos y$ integrate to zero, and the averages of $\cos^2 y,\cos^4 y$ are $1/2,3/8$. The quadratic term vanishes and the quartic coefficient before completing the square is
+\[
+ -\frac3{16}(c^4+2c^2-8c^3h+4rh^2).
+\]
+
+For $1/\sqrt2<b<\crit$, we have $1/3<c^2<(5-\sqrt{17})/2$. Taking $h=c^3/r$ gives strict improvement at $\lin$ and therefore below it by continuity. For smaller $b>0$ where $\lin=\infty$ finiteness already suffices. At $b=\crit$ this test degenerates, and a negative fourth order coefficient above $\crit$ does not rule out a remote maximizer.
+\page{4 \quad Global optimality at large rise}
+Here we prove $A_c(b)=\lin(b)$ for all sufficiently large $b$. Take $c$ close to one, $A=\lin$, and let $\eta=1-c$. In the notation of page 3, $f=\cosh q/S$ lies between $\ee^{-A}$ and $\ee^A$ since $q$ meets $q_b$ and $\log\cosh q$ is 1-Lipschitz. The function $1+w=1-c+\sinh q/S$ is also bounded above and away from zero uniformly, since $q\ge q_b-A$ and $q_b\to\infty$. All implicit constants in this section are uniform for $c$ sufficiently near one.
+
+Let $X=\|w'\|_2$ and decompose $w=a\cos\pi x+v$ by orthogonal projection. Write $Y=\|v'\|_2$. Both parts have mean zero. Integration by parts makes their derivatives orthogonal too, so $Y\le X$, $|a|\lesssim X$, $\|w\|_\infty\le X$ and $\|v\|_\infty\le Y$. In particular,
+\[
+ \left|\int w^3\right|+\left|\int w w'^2\right|\lesssim X^2Y . \tag{4}
+\]
+Indeed the pure cosine terms vanish and the others have at least one factor $v$ or $v'$. Use the uniform bound for undifferentiated factors and Cauchy--Schwarz for the derivatives.
+
+\subt{A deficit and its spectral gap}
+By (1),
+\[
+ D=\int_0^1\left(\frac1{1+w}-1-
+             \frac{w'^2}{\pi^2(1+w)^3}\right)\dd x\le0 .
+\]
+Taylor expansion using (4) also gives
+\[
+ D\le\int_0^1(w^2-\pi^{-2}w'^2)\dd x+C(X^2Y+X^4)
+      \le-\kappa Y^2+C_0 X^4\qquad(\kappa>0).
+ \tag{5}
+\]
+The last step uses $\int v^2\le Y^2/(4\pi^2)$ by orthogonality to the first two Neumann modes, followed by Young's inequality. In the Taylor bound the remainders are controlled by $|w|^4$ and $|w|^2w'^2$ because the segment to zero stays in a fixed compact subset of $w>-1$.
+
+\page{5 \quad Absorbing the perturbation}
+Use $\sqrt{1-y}\le1-y/2-y^2/8$ for $0\le y\le1$ and $A=\pi/\sqrt r$. With a uniform constant $k>0$, this yields
+\[
+ S G_A-1\le
+ \int_0^1\left(f^{-1}-1-\frac r{2\pi^2} f^{-3}w'^2\right)\dd x-k X^4 .
+\]
+Indeed $r^2 f^{-5}/(8\pi^4)$ is bounded below and $\int w'^4\ge X^4$. Subtract $(r/2)D$ from the integral on the right. After adding a linear term of integral zero the new undifferentiated integrand is
+\[
+ f^{-1}-1+cw-\tfrac r2\big((1+w)^{-1}-1+w\big).
+\]
+It vanishes through second order in $w$, and identically at $c=1$. Its cubic coefficient and the bound for its fourth order remainder divided by $|w|^4$ are therefore $O(\eta)$ by smoothness. For the derivative term the difference
+$f^{-3}-(1+w)^{-3}$ has zero constant term, linear coefficient $O(\eta)$ and remainder $O(\eta w^2)$, by the same argument. All expansions are uniform on the compact range from page 5. By (4),
+\[
+ S G_A-1\le \tfrac r2 D+C_1\eta(X^2Y+X^4)-kX^4 .
+\]
+Since $D\le0$, replace $r/2$ here by a small fixed $\theta>0$ below $r/2$, chosen so $\theta C_0\le k/4$. Use (5) to obtain
+\[
+ S G_A-1\le -\theta\kappa Y^2 + C_1\eta X^2Y+
+             (C_1\eta-3k/4)X^4 .
+\]
+The cross term is at most $(\theta\kappa/2)Y^2+C_1^2\eta^2 X^4/(2\theta\kappa)$. For small enough $\eta$ the result is strictly negative unless $X=0$. This proves the large-rise assertion. \hfill$\square$
+
+\subt{What is missing}
+This comparison exploits a uniform bound for $1/(1+w)$ and a small factor $1-c$. Neither argument extends directly to $b$ just above $\crit$. The following reduction gives a separate way to investigate the remaining range.
+
+\page{6 \quad Every nonconstant optimizer makes one transit}
+Put $g(z)=1/\sqrt{1+z^2}$ as before and $F(q)=\sech q$. The independent control is $u=q'/A$, with $|u|\le1$. Choosing the initial value of $q$ to enforce $\int\sinh q=b$ is always possible and unique. We derive the equations even if a saturated control were initially allowed.
+
+Let $u$ maximize the objective, take any measurable $|v|\le1$ and perturb to $u_\tau=(1-\tau)u+\tau v$ with the adjusted initial value. The derivative of $q_\tau$ at zero is
+\[
+ \dot q(x)=c_0+A\int_0^x (v-u)\dd s,\qquad
+ \int_0^1\cosh q\,\dot q\dd x=0
+\]
+by implicit differentiation. Define
+\[
+ \lambda=\frac{\int F'(q)J(u)\dd x}{\int\cosh q\dd x},\qquad
+ P(x)=\int_x^1(F'(q)J(u)-\lambda\cosh q)\dd s ,
+\]
+where $J(u)=\sqrt{1-u^2}$. Thus $P(0)=P(1)=0$. Concavity gives
+$J(u_\tau)-J(u)\ge\tau(J(v)-J(u))$. Apply this to the term with coefficient $F(q)$ in the difference quotient, take the limit in the other term by continuity, and integrate the $\dot q$ contribution by parts. Optimality implies
+\[
+ \int_0^1\left[F(q)(J(v)-J(u))+AP(v-u)\right]\dd x\le0.
+\]
+The pointwise maximizing $v$ is measurable and unique, so
+\[
+ u=\frac{AP}{\sqrt{F(q)^2+A^2P^2}} .
+\]
+In particular saturation is excluded. The equations are smooth and Hamiltonian with
+\[
+ \mathcal H(q,P)=\sqrt{F(q)^2+A^2P^2}-\lambda\sinh q,
+ \qquad q'=\mathcal H_P,\quad P'=-\mathcal H_q .
+\]
+Thus $\mathcal H$ is constant. A nonconstant solution has isolated simple zeros of $P$, since a double zero gives an equilibrium by uniqueness. Successive arcs between zeros are reflections of each other by time reversal and $P\mapsto-P$. If there were several, stretching just one arc over $[0,1]$ would preserve the mean and strictly increase the objective by reducing $|q'|$. So the optimizer is monotone up to reflection.
+
+\page{7 \quad Two endpoint parameters}
+Let $a<d$ be the extreme slopes on an increasing optimal path. Write $m(z)=\mathcal H+\lambda z$. This line joins the endpoint values of $g$, and $m>g$ on $(a,d)$. Since $b>0$, $d>0$. An interval crossing zero is impossible since $g(0)=1$. Nor can $a=0$, as the chord would initially fall below $g$. Thus $0<a<d$ and $m$ is decreasing. Write $m(z)=\delta(h-z)$ with $\delta>0$ and $h>d$.
+
+From the Hamiltonian relation,
+\[
+ A\frac{\dd x}{\dd z}=\frac{m(z)}{\sqrt{(1+z^2)m(z)^2-1}},
+ \qquad F(q)J(u)=\frac{g(z)^2}{m(z)} .
+ \tag{6}
+\]
+Put $k=(a+d)/2$, $T=h-k$, $p=k/T$, $t=(d-a)/(2T)$ and $z=T(p+s)$. Then $0<t<1$ and $p>t$. The endpoint equalities for $(1+z^2)m^2$ give
+\[
+ T^{-2}=(1-p)(p-t^2),\qquad \delta T^2=\frac1{(1-t^2)\sqrt p}.
+\]
+Indeed with $C(s)=T^{-2}+(p+s)^2$ the endpoint values of $(1-s)^2 C(s)$ are equal, and direct expansion gives
+\[
+ (1-s)^2C(s)-p(1-t^2)^2=(t^2-s^2)V(s),\qquad
+ V(s)=3p-1-pt^2+2(1-p)s-s^2 .
+\]
+Thus $p<1$. Also $V>0$ in the open interval, and a zero at either endpoint would make the transit time infinite in (6). Since $V$ is concave with $V(-t)<V(t)$, this gives precisely
+\[
+ \boxed{\qquad 0<t<1,\qquad \frac{1+t}{3-t}<p<1 .\qquad} \tag{7}
+\]
+Conversely these inequalities imply $p>t$, positive $T$ by the displayed formula and a valid positive chord. Equation (6) can then be integrated to give a monotone admissible trial for the wrap parameter and mean on the next page. The coordinate singularities at the ends are integrable inverse square roots. Inverting the time map gives zero end derivatives.
+
+\page{8 \quad An equivalent test}
+Use $s=t\cos y$ and let $\av{\cdot}$ be the uniform average on $0\le y\le\pi$. With $T,C,V$ as above set
+\[
+ W=\frac{1-s}{\sqrt{V(s)}},\quad Z=\av W,\quad
+ B=\frac T Z\av{(p+s)W},\quad
+ L=\frac{(1-t^2)\sqrt p}{T Z}\left\langle\frac1{C(s)\sqrt{V(s)}}\right\rangle .
+\]
+Substitution in (6) gives $A=\pi Z$, $b=B$, $G_A=L$. All integrands are regular for fixed parameters in (7).
+
+\subt{Necessary and sufficient test for failure}
+The question has a negative answer if and only if some pair in (7) satisfies
+\[
+ B\ge\crit,\qquad
+ Z^2\frac{2B^2-1}{1+B^2}\le1,\qquad
+ L>g(B). \tag{8}
+\]
+In fact such a pair gives a trial at $A\le\lin(B)$, still effective on increasing $A$ to the threshold. Conversely, if the helix is beaten at the threshold, take a maximizer there and apply pages 7--8. The middle test then holds with equality.
+
+As a quick restriction, Jensen's inequality with weight $1-s$ of average one yields
+\[
+ Z\ge\av{(1-s)V(s)}^{-1/2}
+    =(3p-1-3t^2/2)^{-1/2}.
+\]
+Together with the first two tests this requires $p\ge(5-\sqrt{17})/2+t^2/2$. A stronger conjecture would be to rule out the first two tests alone for all nonzero amplitudes.
+
+\subt{Numerical section}
+Solving for one value of $p$ at $B=\crit$ by cosine quadrature, we obtain the following diagnostic $D_{\rm time}=Z^2(2B^2-1)/(1+B^2)-1$.
+\[
+ \begin{array}{c|rrrr}
+ t&0.01&0.10&0.35&0.60\\
+ \hline
+ p&0.438547145&0.448062384&0.531542792&0.669320656\\
+ D_{\rm time}&0.000000165&0.001487377&0.124793135&0.856606370
+ \end{array}
+\]
+These values have no rigorous error bounds. They do not establish uniqueness of the section or cover other parameters.
+\page{9 \quad A certified example below the proposed cutoff}
+Take $b=0.85$, $A=6.17$ and use the following slope:
+\[
+ z(x)=b+0.50\cos\pi x+0.18\cos2\pi x+0.06\cos3\pi x+0.02\cos4\pi x .
+\]
+This has the required mean. The bound $|z'|\le1.12\pi<A$ gives feasibility. Also $A<\lin=6.180868\ldots$, so the helix is locally optimal. Nonetheless
+\[
+ G_A[q]-g(b)
+   =\int_0^1\frac{\sqrt{1+z^2-z'^2/A^2}}{1+z^2}\dd x-g(b)>0.000072 .
+\]
+The supplied ball-arithmetic checker certifies this using rational input and validated complex quadrature. On each complex domain requested by the integrator it requires positive real parts of both the denominator and radicand before using the principal square root. A failed test returns an indeterminate enclosure. Independent integration using the spatial curvature vector gives approximately $0.000072325794$.
+
+\includegraphics[width=\linewidth]{winding.png}
+
+\small
+The height unit in A is $R\Theta$. In B a common multiplier scales all four nonconstant terms. The gain is initially negative and later becomes positive, with the certified point marked at multiplier one. The rest of the curve is illustrative.
+
+\subt{Related work}
+[1] A. Konyukhov, \emph{Contact of ropes and orthotropic rough surfaces}, ZAMM (2015), \href{https://doi.org/10.1002/zamm.201300129}{doi:10.1002/zamm.201300129}.
+
+[2] A. Konyukhov and S. Shala, \emph{New benchmark problems for verification of the curve-to-surface contact algorithm based on the generalized Euler--Eytelwein problem}, \href{https://doi.org/10.1002/nme.6861}{doi:10.1002/nme.6861}, Eqs.~(8)--(11). Remark 4 concerns lateral motion outside equilibrium. Our question optimizes a static ratio over paths already in equilibrium.
+\end{document}
