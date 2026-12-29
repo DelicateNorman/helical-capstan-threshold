@@ -6,6 +6,8 @@ Konyukhov and Shala, doi:10.1002/nme.6861, Eqs. (8)–(11), give a static force 
 
 We checked related literature on the Euler–Eytelwein equation, winding, geodesic curvature and the role of dragging friction. Commons searches included the term capstan, the authors, the contact law and combinations of friction, winding, ropes and cylinders. We found no resolution of the stated global-optimality question as of 26 December 2026. This is a newly formulated question. The search may miss earlier work.
 
+Konyukhov (2015), Section 7.1.1, Theorem 7.3, p. 419 gives a geodesic maximization statement. The angle derivative in (98)–(100) keeps curvature and line element fixed. Changing the winding at fixed rise and azimuth changes those quantities as well. The helix is the unique shortest path here, by strict Jensen applied to the length integrand. It need not maximize the tension ratio. For (95)–(96) we use the closed static Coulomb disk including limiting friction. Our four-mode competitor has spare lateral capacity everywhere. Reducing its positive tangential bound uniformly by a sufficiently small fraction preserves its strict advantage even if strict inequalities are required.
+
 ## Analytical review
 
 * Direct differentiation on the cylinder gives normal curvature magnitude cos²(beta)/R. The lateral term uses the change in the tangent angle on unrolling the surface. Integrating the local friction disk bound yields a log ratio, and the common scale factor is the product of wrap angle and coefficient of friction.

@@ -10,7 +10,7 @@
 pdftitle={When can a rope outperform a helix?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{green}CONTACT MECHANICS \quad / \quad STATIC FRICTION}
-\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 29 December 2026}
 \fancyfoot[R]{\sffamily\color{green}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
 \newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
@@ -69,6 +69,8 @@ Since $\cos\beta=\sech q$ and $\dd\beta/\dd q=\sech q$, the condition in $x$ bec
  |q'|\le A,\qquad |(\log T)'|\le A\sech q\sqrt{1-q'^2/A^2}.
 \]
 Taking the positive bound pointwise and integrating gives the claimed maximum. This is the isotropic specialization of the generalized Euler--Eytelwein balance [1,2]. Only static feasibility is being optimized. There is no assumption about how the string slides into place.
+
+The geodesic assertion in [1, Sec.~7.1.1, Thm.~7.3] merits care. Equations (98)--(100) optimize the angle factor at fixed curvature and line element. Varying the path here also changes both. In fact $k_n\dd s=\Theta\dd x/\sqrt{1+z^2}$, and strict convexity of $\sqrt{1+z^2}$ makes every nonconstant slope longer than the helix of equal rise. A pointwise angle comparison therefore does not decide this free-length problem.
 
 \subt{Compactness}
 For fixed $b$ write $g(b)=(1+b^2)^{-1/2}$ and $M(A,b)=\max G_A$. For any sequence $A_j\to A>0$ with admissible $q_j$, the functions meet $q_b=\arsinh b$ somewhere. Thus they are uniformly bounded and equicontinuous. Along a subsequence $q_j\to q$ uniformly and $u_j=q_j'/A_j$ converge weakly in $L^2$ to $u=q'/A$ with $|u|\le1$. The limit is admissible. Since $J(u)=\sqrt{1-u^2}$ is continuous and concave on $[-1,1]$,
